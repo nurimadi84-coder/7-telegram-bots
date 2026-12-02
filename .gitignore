@@ -1,0 +1,42 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+credentials.json
+**/credentials.json
+service-account.json
+**/*.pem
+**/token.json
+
+# Dependencies & build
+**/node_modules/
+**/dist/
+**/.next/
+**/out/
+**/build/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+**/.turbo/
+**/.vercel/
+
+# Runtime / local data
+**/data/
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+**/reports/
+**/.cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tsbuildinfo

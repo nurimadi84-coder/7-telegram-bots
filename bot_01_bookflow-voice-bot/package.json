@@ -1,0 +1,36 @@
+{
+  "name": "bookflow-voice-bot",
+  "version": "1.0.0",
+  "description": "BookFlow AI — голосовой ИИ-администратор для записи на услуги. Telegram-бот на Node.js + TypeScript + grammY + OpenAI",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "grammy",
+    "bookflow",
+    "whisper",
+    "openai",
+    "voice"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "grammy": "^1.35.0",
+    "openai": "^4.86.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-viewport-stable-height: 100vh;
+  /* Fallbacks; Telegram SDK / hook overwrite these inside the client */
+  --tg-safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --tg-safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --tg-safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --tg-safe-area-inset-right: env(safe-area-inset-right, 0px);
+  --tg-content-safe-area-inset-top: 0px;
+  --tg-content-safe-area-inset-bottom: 0px;
+  --tg-content-safe-area-inset-left: 0px;
+  --tg-content-safe-area-inset-right: 0px;
+  /* Native MainButton ~48–56px + небольшой зазор (без двойного учёта contentSafeArea) */
+  --main-button-clearance: 3.5rem;
+  --bg-color: var(--tg-theme-bg-color, #0f172a);
+  --secondary-bg: var(--tg-theme-secondary-bg-color, #1e293b);
+  --text-color: var(--tg-theme-text-color, #f8fafc);
+  --hint-color: var(--tg-theme-hint-color, #94a3b8);
+  --accent-color: var(--tg-theme-button-color, #6366f1);
+  --button-text-color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  overflow-x: hidden;
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding-top: calc(
+    1.25rem + var(--tg-safe-area-inset-top, 0px) +
+      var(--tg-content-safe-area-inset-top, 0px)
+  );
+  /* contentSafeArea.bottom уже учитывает MainButton — берём max, не сумму */
+  padding-bottom: calc(
+    max(
+        var(--main-button-clearance),
+        var(--tg-content-safe-area-inset-bottom, 0px)
+      ) + var(--tg-safe-area-inset-bottom, 0px)
+  );
+  padding-left: calc(1rem + var(--tg-safe-area-inset-left, 0px));
+  padding-right: calc(1rem + var(--tg-safe-area-inset-right, 0px));
+}
+
+.card {
+  background: var(--secondary-bg);
+  border-radius: 1rem;
+}
+
+.pressable {
+  user-select: none;
+  transition: transform 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.98);
+}
+
+.accent {
+  color: var(--accent-color);
+}
+
+.hint {
+  color: var(--hint-color);
+}
+
+.chip-active,
+.option-active,
+.package-active {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 0;
+}
+
+.main-fallback {
+  background: var(--accent-color);
+  color: var(--button-text-color);
+  bottom: max(
+    1rem,
+    calc(var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 0.5rem)
+  );
+}

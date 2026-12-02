@@ -1,0 +1,11 @@
+services:
+  cardboost-ai:
+    build: .
+    container_name: cardboost-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=data/cardboost.db
