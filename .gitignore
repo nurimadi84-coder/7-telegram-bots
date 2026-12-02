@@ -40,3 +40,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.tsbuildinfo
+
+# Product knowledge bases (keep vectors/runtime out)
+!bot_06_snaptutor-rag-bot/data/
+bot_06_snaptutor-rag-bot/data/**
+!bot_06_snaptutor-rag-bot/data/knowledge_base.md
