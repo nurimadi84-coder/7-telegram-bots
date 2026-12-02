@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+credentials.json
+data
+docs
+scripts
+*.log
+.git
+.gitignore
+README.md
+CHECKLIST_REPORT.md

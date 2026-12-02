@@ -1,0 +1,80 @@
+# Telegram bots monorepo — docker compose up --build -d
+#
+# Порты:
+#   3006  HookFactory Mini App (web)
+# Остальные боты — long polling, наружные порты не нужны.
+#
+# Секреты берутся из локальных .env (не копируются в образ).
+
+name: telegram-bots
+
+services:
+  bookflow:
+    build: ./bot_01_bookflow-voice-bot
+    container_name: tg-bot-01-bookflow
+    restart: unless-stopped
+    env_file:
+      - ./bot_01_bookflow-voice-bot/.env
+    volumes:
+      - bookflow_data:/app/data
+
+  cardboost:
+    build: ./bot_02_cardboost-ai
+    container_name: tg-bot-02-cardboost
+    restart: unless-stopped
+    env_file:
+      - ./bot_02_cardboost-ai/.env
+    environment:
+      DB_PATH: data/cardboost.db
+    volumes:
+      - cardboost_data:/app/data
+
+  cashpulse:
+    build: ./bot_03_cashpulse-sheets-bot
+    container_name: tg-bot-03-cashpulse
+    restart: unless-stopped
+    env_file:
+      - ./bot_03_cashpulse-sheets-bot/.env
+    environment:
+      GOOGLE_CREDENTIALS_PATH: /app/credentials.json
+    volumes:
+      - cashpulse_data:/app/data
+      - ./bot_03_cashpulse-sheets-bot/credentials.json:/app/credentials.json:ro
+
+  hookfactory-bot:
+    build: ./bot_04_hookfactory-miniapp/bot
+    container_name: tg-bot-04-hookfactory
+    restart: unless-stopped
+    env_file:
+      - ./bot_04_hookfactory-miniapp/bot/.env
+    depends_on:
+      - hookfactory-web
+
+  hookfactory-web:
+    build: ./bot_04_hookfactory-miniapp/web
+    container_name: tg-bot-04-hookfactory-web
+    restart: unless-stopped
+    ports:
+      - "3006:80"
+
+  smetavoice:
+    build: ./bot_05_smetavoice-lead-bot
+    container_name: tg-bot-05-smetavoice
+    restart: unless-stopped
+    env_file:
+      - ./bot_05_smetavoice-lead-bot/.env
+
+  snaptutor:
+    build: ./bot_06_snaptutor-rag-bot
+    container_name: tg-bot-06-snaptutor
+    restart: unless-stopped
+    env_file:
+      - ./bot_06_snaptutor-rag-bot/.env
+    volumes:
+      - snaptutor_data:/app/data
+
+volumes:
+  bookflow_data:
+  cardboost_data:
+  cashpulse_data:
+  snaptutor_data:

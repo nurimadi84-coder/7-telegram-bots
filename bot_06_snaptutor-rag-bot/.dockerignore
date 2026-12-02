@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+data/vectors.json
+data/*.jsonl
+scripts
+*.log
+.git
+.gitignore
+README.md
+CHECKLIST_REPORT.md
+PROMPT_INJECTION_AUDIT.md

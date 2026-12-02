@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
   // Allow Mini App assets when opened via HTTPS tunnel hosts (ngrok / cloudflared / localtunnel)
   allowedDevOrigins: [
     "*.trycloudflare.com",

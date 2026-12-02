@@ -45,3 +45,5 @@ Thumbs.db
 !bot_06_snaptutor-rag-bot/data/
 bot_06_snaptutor-rag-bot/data/**
 !bot_06_snaptutor-rag-bot/data/knowledge_base.md
+.tmp/
+.tmp-docx-build/
